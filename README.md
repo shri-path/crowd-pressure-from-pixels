@@ -1,6 +1,6 @@
 # Crowd Pressure from Pixels
 
-**An evaluation of stampede detection in unseen locations, and a measure of crowd pressure that requires no camera calibration.**
+**A measure of crowd pressure that requires no camera calibration, and an evaluation of stampede detection in unseen locations.**
 
 ![Tracked positions and velocities of 52 people approaching a gate, recorded by an uncalibrated camera](figures/real_frame.png)
 
@@ -16,9 +16,9 @@
 
 People lose their lives in crowds that they joined to worship, to travel or to celebrate. Cameras already observe many of these places, and a dependable early warning would be of real value. This work examines how far current methods can be trusted, and proposes one measure that may help.
 
-1. **Reported accuracy depends strongly on the test procedure.** A reduced reconstruction of a recent stampede detector classified **71%** of randomly selected clips correctly, but only **24%** of clips from a location absent from training. Chance level is 25%.
-2. **Physical scale is part of the difficulty.** Cameras record pixels, whereas crowd danger is described in metres. The same apparent speed can represent very different physical speeds in two cameras.
-3. **For crowd pressure, the unit of length cancels.** The established measure can be rewritten so that camera zoom and local tilt also cancel. The resulting quantity, termed **free pressure**, requires no camera calibration and no training.
+1. **For crowd pressure, the unit of length cancels.** Cameras record pixels, whereas crowd danger is described in metres. The established measure can be rewritten so that scale, zoom and local tilt all cancel. The resulting quantity, termed **free pressure**, requires no camera calibration and no training.
+2. **It works from raw video in controlled experiments.** With a general head detector, the reading in pixels matched the same quantity in metres with a typical error of **13–15%** in three overhead recordings of crowds.
+3. **Current detectors do not transfer to new locations.** A reduced reconstruction of a recent stampede detector classified **71%** of randomly selected clips correctly, but only **24%** of clips from a location absent from training. Chance level is 25%.
 
 ![One moment observed under three camera views, giving nearly the same pressure](figures/metres_cancel.png)
 
@@ -44,7 +44,7 @@ A calm queue therefore gives a low reading, and the same queue under agitation g
 - **Two questions merit asking of any supplier.** Was the system tested on videos excluded from training? Was it tested at a location excluded from training? A high score without both offers little assurance for a new site.
 - **Head counts can mislead.** In one of the crowds studied, even the true number of people carried almost no information about how closely they stood.
 - **Potential use.** The measure could in time provide a reading from an existing camera without a site survey.
-- **Present limits.** Heads were located by coloured caps, mainly from overhead views, and no participant was in danger. The reading is unreliable in a dense and almost stationary crowd unless heads are located very precisely; a correction helps but does not fully resolve this. This limitation is serious and is the first priority for further work.
+- **Present limits.** All participants wore caps, were filmed from above and were not in danger. Oblique street cameras and bare heads have not yet been validated. The reading becomes unreliable in a dense and almost stationary crowd if heads are located with errors of a centimetre or more.
 </details>
 
 <details>
@@ -132,13 +132,29 @@ Each point represents one moment. The horizontal axis gives the reading computed
 
 **Correction for position error.** Fitting each track over 0.8 s and removing the estimated error reduced the worst-case error at 2 cm from 156% to 37% for errors that are independent between frames, and improved rank agreement from 0.80 to 0.95. The criterion of 30% was **not met**. Errors that persist across frames remain unresolved, and accuracy fell slightly in crowds that did not need the correction. Details are given in Section 6.3 of the [paper](paper/paper.md).
 
+### From raw video, with a general head detector
+
+![Readings from detected heads against measured tracks in three experiments](figures/detector.png)
+
+Heads were located by the published [RPEE-Heads](https://doi.org/10.34735/ped.2024.2) detector, on videos absent from its training list.
+
+| Criterion, fixed in advance | Two-way flow (main) | Queue | Interrupted | Outcome |
+|---|---|---|---|---|
+| Clips with a reading | 21 | 27 | 50 | |
+| Heads found ≥ 80% | 85%\* | 100% | 89% | Met |
+| Against the same formula in metres: rank ≥ 0.8 | 0.85 | 0.93 | 0.91 | Met |
+| Against the same formula in metres: error ≤ 30% | 13% | 13% | 15% | Met |
+| Against Helbing's pressure: rank ≥ 0.5 | 0.67 | 0.69 | 0.88 | Met |
+
+**Qualifications.** The first scoring of two-way flow did not meet the criteria, because those videos have an uneven clock. Clips were then timed individually from head positions alone, and 21 of 75 were retained. \*Its detection rate is therefore favourable by construction, and its uncertainty is wide. The detector had been trained on other recordings of the queue and interrupted experiments. Position errors were about 0.5 cm, so the correction above made little difference.
+
 ---
 
 ## Method overview
 
 ```mermaid
 flowchart LR
-    V[Video] --> H[Locate heads] --> T[Track for 0.4 s]
+    V[Video] --> H[Locate heads] --> T[Track for under 1 s]
     T --> D["Density<br/>people per unit image area"]
     T --> S["Agitation<br/>spread of velocities"]
     D --> X((Product))
@@ -176,9 +192,12 @@ python code/why_it_fails.py && python code/add_counter.py     # Result 2
 python code/free_pressure.py        # Result 3, first test
 python code/free_pressure_fresh.py  # Result 3, second test
 python code/noise_fix.py tune && python code/noise_fix.py test 0.8 res   # correction for position error
+python code/detector_run.py         # locate heads with the published detector, about 15 minutes
+python code/twoway_time.py && python code/detector_test.py    # time the two-way clips, then score
 python code/figures.py              # all figures
 ```
 
+- **Head detector:** place `yolov11x.pt` from [RPEE-Heads](https://doi.org/10.34735/ped.2024.2) (CC BY-SA 4.0) in `weights/rpee/`.
 - **UCSD:** extract the archive into `data/ucsd/extracted/`.
 - **UMN:** listed for completeness; not used in the reported results.
 - **Crowd counter:** clone [ZIP](https://github.com/Yiming-M/ZIP) into `third_party/ZIP` and place its small ShanghaiTech A weights at `weights/zip_n_sha_best_mae.pth`.
@@ -186,7 +205,7 @@ python code/figures.py              # all figures
 ## Contributions invited
 
 - A method for removing head-position errors that persist across frames
-- A general head detector to replace the detection of coloured caps
+- Evaluation with bare heads and with other head detectors
 - Tilted CCTV recordings with measured positions
 - References to earlier work that uses this invariance. None was found in the literature search, which was limited; corrections are welcome through the issue tracker.
 
@@ -194,4 +213,5 @@ python code/figures.py              # all figures
 
 - **Code:** MIT. **Text and figures:** CC BY 4.0.
 - **Crowd data:** Forschungszentrum Jülich ([queue](https://doi.org/10.34735/ped.2018.1), [interrupted crowd](https://doi.org/10.34735/ped.2021.12), [two-way flow](https://doi.org/10.34735/ped.2013.5), [semicircle](https://doi.org/10.34735/ped.2013.2)) and [Lyon Festival of Lights](https://zenodo.org/records/13830435), all CC BY 4.0. [UCSD Anomaly](http://www.svcl.ucsd.edu/projects/anomaly/dataset.htm) states no licence, and none of its images are reproduced here.
+- **Head detector:** [RPEE-Heads](https://doi.org/10.34735/ped.2024.2), Forschungszentrum Jülich, CC BY-SA 4.0. Its weights are not redistributed here.
 - **Crowd pressure** was introduced by [Helbing, Johansson and Al-Abideen (2007)](https://arxiv.org/abs/physics/0701203).

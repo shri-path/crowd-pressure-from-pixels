@@ -1,10 +1,10 @@
-# Generalisation of Stampede Detectors to Unseen Locations, and a Calibration-Free Measure of Crowd Pressure
+# Free Pressure: Crowd Pressure from Uncalibrated Video, with an Evaluation of Stampede Detectors in Unseen Locations
 
 **shri-path** · Working draft, 23 December 2026 · Not peer reviewed
 
 ## Abstract
 
-Video systems that warn of dangerous crowding report very high accuracy, up to 99%. This study addresses two questions: whether that accuracy is retained in a location absent from training, and whether a measure of danger can be obtained without calibrating each camera. First, a recent CNN-LSTM detector is reconstructed at reduced size, and only the selection of test clips is varied. On crowds with measured density, accuracy falls from 71% with randomly chosen clips to 47% on unseen videos and 24% in an unseen location, where chance level is 25%. On public campus videos it falls from 58% to 48% and 24%; there the first fall is 9.8 points, marginally below the 10 points required in advance, and the effect of clip selection is therefore claimed only for the measured crowds. Second, a contributing cause is identified: neither movement nor the number of people reliably orders crowds by density in a new location. Third, it is observed that crowd pressure, density times velocity variance, has units of 1/s², so length cancels. Replacing the variance with the square root of the determinant of the velocity covariance also cancels local camera tilt. The resulting reading, *free pressure*, uses only head positions in pixels over time. In real video from two experiments it matched the same quantity computed from measured tracks in metres with rank agreement of 0.92 and 0.84 and a typical error of 20–22%. In a second test on three other crowds seen through a simulated tilted camera, it ranked moments in agreement with Helbing's crowd pressure at 0.83, 0.91 and 0.72. It failed two of three pass marks in its first test and one of two in the second, and these failures are reported. The reading is sensitive to head-position noise in packed, nearly still crowds: a correction reduced the error at 2 cm of independent noise from 156% to 37% in the worst case, which did not meet the 30% criterion, and slowly varying noise remains unresolved. Heads were found by cap colour, not by a general detector, so the results constitute evidence for the measure rather than a working system.
+Crowd pressure, the product of density and velocity variance, is an established indicator of dangerous crowd motion, but the methods reviewed here require each camera to be calibrated to the ground before it can be computed. This study observes that crowd pressure has units of 1/s², so length cancels, and that replacing the variance with the square root of the determinant of the velocity covariance also cancels local camera tilt. The resulting reading, *free pressure*, uses only head positions in pixels over time and requires no calibration, training or assumed body size. With a publicly available head detector applied to real overhead video from three controlled experiments, it agreed with the same quantity computed from measured tracks in metres with rank agreement of 0.85, 0.93 and 0.91 and a typical error of 13–15%, and with Helbing's crowd pressure with rank agreement of 0.67, 0.69 and 0.88. All criteria fixed in advance were met in that test, after a time-alignment fault in one dataset was corrected; the initial failure is reported. Earlier tests, in which heads were located by cap colour or the camera was simulated, met some criteria and missed others, and these results are also reported. The measure is motivated by an evaluation of current practice. A recent CNN-LSTM stampede detector was reconstructed at reduced size, and only the selection of test clips was varied. On crowds with measured density, accuracy fell from 71% with randomly chosen clips to 47% on unseen videos and 24% in an unseen location, where chance level is 25%. On public campus videos it fell from 58% to 48% and 24%; there the first fall is 9.8 points, marginally below the 10 points required in advance, and the effect of clip selection is therefore claimed only for the measured crowds. All participants wore caps and were filmed from above, and no real emergency was observed. The results support the measure under these conditions and do not establish a working safety system.
 
 ## 1. Introduction
 
@@ -16,9 +16,9 @@ People lose their lives in crowds that they joined to worship, to travel or to c
 
 Our contributions:
 
-1. A controlled comparison of four ways to choose test clips, with density labels derived from measured head positions rather than visual judgement.
-2. An analysis of which signals keep their meaning in an unseen location.
-3. *Free pressure*, a crowd-pressure reading that is unchanged by any local affine camera view. We found no earlier work that uses this property (Section 2), but our search was limited.
+1. *Free pressure*, a crowd-pressure reading that is unchanged by any local affine camera view (Section 5). We found no earlier work that uses this property (Section 2), but our search was limited.
+2. A test of the complete procedure, from raw video through a general head detector to the reading, against measured positions in three experiments (Section 6.4).
+3. A controlled comparison of four ways to choose test clips for stampede detectors, with density labels derived from measured head positions rather than visual judgement, and an analysis of which signals keep their meaning in an unseen location (Section 4).
 
 ## 2. Related work
 
@@ -168,21 +168,46 @@ Independent position errors add a covariance N to the true velocity covariance. 
 
 Persistent noise has a correlation time of 0.2 s. An exploratory comparison in the semicircle explains these figures. Against the same formula in metres over the same 0.8 s window, the error was 9% without noise and 12% with independent noise, so independent noise is largely removed and the remaining difference arises because the longer window smooths short movements. With persistent noise the error was 49%, an overestimate that the longer window happens to offset in the table. The pass in that row should therefore not be read as a solution. The correction also increased the error in the two crowds that did not need it.
 
-The error characteristics of a general head detector are unknown. Until they have been measured, absolute readings should not be trusted in packed, nearly still crowds, which are among the most important ones.
+Whether errors of this size occur in practice depends on the head detector, which is examined next.
+
+### 6.4 A general head detector on real video
+
+The colour-based location of caps was replaced by a published detector, the YOLOv11x model of the RPEE-Heads project [17], with default settings. Videos that appear in its published training list were left out. No two-way video was found in that list, so two-way flow is the main test. Detections were linked over seven frames, about 0.7 s, and the correction of Section 6.3 was applied. Measured positions were used to align time and place, to delimit the area of interest and as the reference. Criteria were fixed before scoring.
+
+| | Two-way flow | Queue | Interrupted | Criterion | Verdict |
+|---|---|---|---|---|---|
+| Clips with a reading | 21 | 27 | 50 | | |
+| Heads found (median clip) | 85%\* | 100% | 89% | ≥ 80% | Pass |
+| Ranking against the same formula in metres (90% range) | 0.85 (0.66–0.93) | 0.93 (0.84–0.97) | 0.91 (0.83–0.95) | ≥ 0.8 | Pass |
+| Typical error against it | 13% | 13% | 15% | ≤ 30% | Pass |
+| Ranking against Helbing's pressure (90% range) | 0.67 (0.42–0.82) | 0.69 (0.44–0.86) | 0.88 (0.80–0.93) | ≥ 0.5 | Pass |
+
+\* Not independent evidence; see below.
+
+![Readings from detected heads against measured tracks](../figures/detector.png)
+
+*Figure 6. Free pressure from automatically detected heads in pixels against the same formula on measured tracks in metres. The band is ±30%.*
+
+**Position error.** Detected positions scattered by about 0.5 cm about a straight path. The resulting velocity errors were larger than independent noise would produce, so the error is mainly persistent and cannot be removed by the correction, but it is small. Without the correction the typical error was 12%, 15% and 13%. The correction therefore made no material difference with this detector, and the 2 cm case of Section 6.2 appears pessimistic for these recordings.
+
+**An initial failure.** The first scoring of two-way flow did not meet the criteria: 65% of heads were matched and the ranking was 0.78. That analysis assumed one constant time offset between each video and its measured positions. The videos proved to have an uneven clock. Each clip was then timed separately from the agreement of head positions alone, without reference to pressure, and the criteria were left unchanged. Only 21 of 75 clips could be timed reliably. Because these clips were retained on the basis of matching heads, the detection rate for two-way flow is favourable by construction, and the wide ranges reflect the small number of clips.
+
+**Scope.** Other recordings of the queue and interrupted experiments were used to train the detector. In the queue, 15 of 42 clips contained too few people for a reading. A second, general-purpose detector found 5, 2 and 0 heads in one frame from each experiment and was not evaluated further.
 
 ## 7. Limitations
 
-- **No real head detector.** Caps were found by colour. A general detector will miss and misplace more heads, and misses will not be random. Sections 6.2 and 6.3 show how strongly misplacement matters.
+- **Caps throughout.** The general detector was tested only on people wearing caps, and it was developed partly on recordings of the same experiments. Performance on bare heads is unknown. Sections 6.2 and 6.3 show how strongly misplacement would matter.
+- **One source of truth.** Measured positions were extracted from the same videos as the detections, so errors common to both would not be visible.
 - **Real video was filmed from above.** The tilt results are simulated. A steep view also hides people, which we did not simulate beyond random misses.
 - **No danger occurred.** We show agreement with a measure linked to danger, not that accidents can be predicted.
 - **The value is not Helbing's number.** Free pressure ran 1.1 to 2.4 times higher. Published thresholds such as 0.02 per s² must not be applied to it.
 - **A calm packed crowd reads low.** Pressure is about agitation. It should be shown beside a density measure, not replace it.
-- **Few locations.** Five crowds, four of them volunteers.
+- **Few locations.** Five crowds, four of them volunteers. The complete procedure was tested in three.
 - **Novelty.** We searched the web and the first page of results for 11 Google Scholar queries. The search was therefore not exhaustive.
 
 ## 8. Conclusion
 
-In these experiments, random selection of test clips inflated the apparent accuracy of a stampede detector, clearly on the measured crowds and marginally on the campus videos. In a new location the detector performed no better than chance on either dataset. We recommend reporting unseen-video and unseen-location results as standard. Part of the difficulty is that a camera carries no information about physical scale. For crowd pressure, that information is not required. The next steps are resistance to persistent position noise, a general head detector, tilted CCTV and a density companion that is as free of setup.
+A camera carries no information about physical scale, and for crowd pressure that information is not required. In overhead video from three controlled experiments, a reading computed from automatically detected heads in pixels agreed closely with the same quantity computed from measured positions in metres, and ranked moments in broad agreement with the established measure. The need for such a measure is illustrated by the evaluation of a stampede detector: random selection of test clips inflated its apparent accuracy, clearly on the measured crowds and marginally on the campus videos, and in a new location it performed no better than chance on either dataset. We recommend reporting unseen-video and unseen-location results as standard. The next steps are oblique CCTV with bare heads, resistance to larger persistent position errors, and a density companion that is as free of setup.
 
 ## Reproducibility
 
@@ -206,5 +231,6 @@ Code, saved results and figure scripts: <https://github.com/shri-path/crowd-pres
 14. Almer, Perko, Schrom-Feiertag, Schnabel, Paletta. Critical Situation Monitoring at Large Scale Events from Airborne Video Based Crowd Dynamics Analysis. In *Geospatial Data in a Changing World*, Springer, 2016.
 15. Krausz. *Detection and Simulation of Dangerous Human Crowd Behavior*. Doctoral thesis, University of Bonn, 2012.
 16. Bhargavan, Verma. A CCTV based early warning framework for crowd safety in high density religious events. *Safety Science* 205:107438, 2027. <https://www.sciencedirect.com/science/article/pii/S0925753526003292>
+17. RPEE-Heads: a dataset and trained models for pedestrian head detection in crowd videos. Forschungszentrum Jülich, 2024 (CC BY-SA 4.0). <https://doi.org/10.34735/ped.2024.2>
 
 **Data.** D1 <https://doi.org/10.34735/ped.2018.1> · D2 <https://doi.org/10.34735/ped.2021.12> · D3 <https://doi.org/10.34735/ped.2013.5> · D4 <https://doi.org/10.34735/ped.2013.2> · D5 <https://zenodo.org/records/13830435> · D6 <http://www.svcl.ucsd.edu/projects/anomaly/dataset.htm>

@@ -51,6 +51,13 @@ def pixels():
     ax[0].set_ylabel("Pixels only, uncalibrated (1/s²)"); f.tight_layout(); save(f, "pixels_vs_metres")
 
 
+def detector():
+    f, ax = plt.subplots(1, 3, figsize=(11.5, 4.1))
+    for a, (n, t) in zip(ax, (("twoway", "Two-way flow (main test)"), ("queue", "Queue"), ("interrupted", "Interrupted crowd"))):
+        z = np.load(ROOT / f"results/detector_{n}.npz")["rows"]; z = z[np.isfinite(z).all(1)]; scatter(a, z[:, 0], z[:, 3], t, "Measured tracks, metres (1/s²)"); a.collections[-1].set(alpha=.7, sizes=[20])
+    ax[0].set_ylabel("Detected heads, pixels (1/s²)"); f.tight_layout(); save(f, "detector")
+
+
 def helbing():
     z = np.load(ROOT / "results/free_pressure.npz"); g = np.load(ROOT / "results/free_pressure_fresh.npz")
     R = [("Interrupted crowd", z["interrupted"][:, 0], z["interrupted"][:, 1], 0), ("Queue", z["queue"][:, 0], z["queue"][:, 1], 0)] + [(n[0].upper() + n[1:], g[n][:, 1], g[n][:, 2], 1) for n in g.files]
@@ -96,4 +103,4 @@ def frame():
 
 
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ("audit", "signals", "pixels", "helbing", "cancel", "frame"): globals()[n]()
+    for n in sys.argv[1:] or ("audit", "signals", "pixels", "detector", "helbing", "cancel", "frame"): globals()[n]()

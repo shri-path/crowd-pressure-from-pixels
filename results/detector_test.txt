@@ -1,0 +1,44 @@
+self-check: this version 0.053 noise_fix version 0.053
+{'twoway': 75, 'queue': 63, 'interrupted': 50} clips
+interrupted 3C070              matched 61%
+interrupted 3C090              matched 87%
+interrupted 3C100              matched 81%
+interrupted 3C110              matched 65%
+interrupted 3C120              matched 99%
+queue       010_c_12_h0        matched 100%
+queue       020_c_12_h+        matched 87%
+queue       030_c_56_h0        matched 95%
+queue       040_c_56_h-        matched 95%
+queue       050_c_45_h0        matched 98%
+queue       060_c_45_h-        matched 97%
+queue       070_c_23_h0        matched 92%
+queue       080_c_23_h-        matched 98%
+queue       090_c_12_h0        matched 90%
+queue       100_c_12_h-        matched 82%
+queue       110_c_12_h0        matched 87%
+queue       150_q_56_h0        matched 94%
+queue       160_q_56_h-        matched 95%
+queue       170_q_12_h0        matched 85%
+queue       180_q_12_h-        matched 82%
+queue       190_q_34_h0        matched 98%
+queue       200_q_34_h-        matched 96%
+queue       230_q_23_h0        matched 96%
+queue       240_q_23_h-        matched 93%
+queue       260_q_45_h-        matched 96%
+queue       270_c_34_h0        matched 95%
+
+TWOWAY: 21 clips, 21 with a reading; 128 people, 0.18 m/s, spacing density 5.9
+  D1 heads found 85% PASS; extra detections 18%; followed 95%
+  D2 against metres: ranking 0.85 (0.66-0.93), error 13%, ratio 0.91 PASS   | without correction: ranking 0.85, error 12%, ratio 0.92
+  D3 against Helbing: ranking 0.67 (0.42-0.82) PASS
+  D4 position scatter 0.5 cm (typical); velocity error 1.7 cm/s; true/predicted variance 24.0 (mean), 3.9 (typical) -> persistent
+QUEUE: 42 clips, 27 with a reading; 24 people, 0.24 m/s, spacing density 5.4
+  D1 heads found 100% PASS; extra detections 6%; followed 100%
+  D2 against metres: ranking 0.93 (0.84-0.97), error 13%, ratio 1.00 PASS   | without correction: ranking 0.94, error 15%, ratio 1.01
+  D3 against Helbing: ranking 0.69 (0.44-0.86) PASS
+  D4 position scatter 0.4 cm (typical); velocity error 1.6 cm/s; true/predicted variance 56.8 (mean), 8.1 (typical) -> persistent
+INTERRUPTED: 50 clips, 50 with a reading; 63 people, 0.07 m/s, spacing density 3.3
+  D1 heads found 89% PASS; extra detections 15%; followed 99%
+  D2 against metres: ranking 0.91 (0.83-0.95), error 15%, ratio 0.92 PASS   | without correction: ranking 0.91, error 13%, ratio 0.95
+  D3 against Helbing: ranking 0.88 (0.80-0.93) PASS
+  D4 position scatter 0.5 cm (typical); velocity error 1.2 cm/s; true/predicted variance 19.4 (mean), 2.6 (typical) -> persistent

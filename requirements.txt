@@ -6,3 +6,6 @@ matplotlib
 torch
 torchvision
 timm
+onnx
+onnxruntime
+ultralytics

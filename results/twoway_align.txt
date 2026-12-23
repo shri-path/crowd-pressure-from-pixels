@@ -1,0 +1,14 @@
+bi_corr_400_a_01 1 video frame 347 | match 89% (next best 55%) offset 16 orientation 2 scale 90 shift 596,520 people 28
+bi_corr_400_a_01 2 video frame 551 | match 97% (next best 43%) offset 34 orientation 2 scale 90 shift 595,519 people 39
+bi_corr_400_a_01 3 video frame 755 | match 100% (next best 60%) offset 52 orientation 2 scale 90 shift 596,520 people 33
+bi_corr_400_a_02 1 video frame 696 | match 48% (next best 38%) offset -282 orientation 2 scale 90 shift 658,522 people 48
+bi_corr_400_a_02 2 video frame 1104 | none
+bi_corr_400_a_02 3 video frame 1512 | match 62% (next best 61%) offset 456 orientation 2 scale 120 shift 423,589 people 21
+bi_corr_400_a_03 1 video frame 548 | match 98% (next best 53%) offset 0 orientation 2 scale 90 shift 597,519 people 56
+bi_corr_400_a_03 2 video frame 869 | match 98% (next best 0%) offset -14 orientation 2 scale 90 shift 597,519 people 58
+bi_corr_400_a_03 3 video frame 1191 | match 94% (next best 50%) offset -46 orientation 2 scale 90 shift 598,519 people 54
+bi_corr_400_a_04 1 video frame 583 | match 93% (next best 53%) offset 20 orientation 2 scale 90 shift 598,518 people 61
+bi_corr_400_a_04 2 video frame 925 | match 97% (next best 43%) offset 50 orientation 2 scale 90 shift 597,518 people 62
+bi_corr_400_a_04 3 video frame 1268 | match 95% (next best 62%) offset 78 orientation 2 scale 90 shift 597,518 people 65
+bi_corr_400_a_05 1 video frame 715 | match 98% (next best 0%) offset -280 orientation 2 scale 90 shift 596,518 people 56
+bi_corr_400_a_05 2 video frame 1134 | none

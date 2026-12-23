@@ -1,0 +1,4 @@
+pass 0: 28 of 75 clips kept, 15712 matches, map misfit 3.8 px, match 96%
+pass 1: 22 of 75 clips kept, 13621 matches, map misfit 3.7 px, match 96%
+pass 2: 21 of 75 clips kept, 13312 matches, map misfit 3.7 px, match 96%
+position frames per video frame: [1.32 1.61 1.89 2.04 2.25] | clips per video {'a_01': 2, 'a_02': 1, 'a_03': 3, 'a_04': 2, 'a_05': 2, 'b_01': 0, 'b_02': 0, 'b_03': 0, 'b_04': 1, 'b_05': 2, 'b_06': 1, 'b_07': 4, 'b_08': 3, 'b_09': 0, 'b_10': 0}
