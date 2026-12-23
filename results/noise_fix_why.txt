@@ -1,0 +1,4 @@
+150 moments, 25.0 frames/s
+no noise           | against 0.4 s: error 36%, ratio 0.64, ranking 0.95 | against 0.8 s: error 9%, ratio 0.91, ranking 0.96
+2 cm independent   | against 0.4 s: error 38%, ratio 0.62, ranking 0.93 | against 0.8 s: error 12%, ratio 0.88, ranking 0.94
+2 cm persistent    | against 0.4 s: error 14%, ratio 1.06, ranking 0.87 | against 0.8 s: error 49%, ratio 1.49, ranking 0.86

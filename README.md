@@ -44,7 +44,7 @@ A calm queue therefore gives a low reading, and the same queue under agitation g
 - **Two questions merit asking of any supplier.** Was the system tested on videos excluded from training? Was it tested at a location excluded from training? A high score without both offers little assurance for a new site.
 - **Head counts can mislead.** In one of the crowds studied, even the true number of people carried almost no information about how closely they stood.
 - **Potential use.** The measure could in time provide a reading from an existing camera without a site survey.
-- **Present limits.** Heads were located by coloured caps, mainly from overhead views, and no participant was in danger. The reading is unreliable in a dense and almost stationary crowd unless heads are located to within approximately half a centimetre. This limitation is serious and is the first priority for further work.
+- **Present limits.** Heads were located by coloured caps, mainly from overhead views, and no participant was in danger. The reading is unreliable in a dense and almost stationary crowd unless heads are located very precisely; a correction helps but does not fully resolve this. This limitation is serious and is the first priority for further work.
 </details>
 
 <details>
@@ -130,6 +130,8 @@ Each point represents one moment. The horizontal axis gives the reading computed
 |---|---|---|---|---|
 | Error in the reading | 8% | 6% | 35% | **161%** |
 
+**Correction for position error.** Fitting each track over 0.8 s and removing the estimated error reduced the worst-case error at 2 cm from 156% to 37% for errors that are independent between frames, and improved rank agreement from 0.80 to 0.95. The criterion of 30% was **not met**. Errors that persist across frames remain unresolved, and accuracy fell slightly in crowds that did not need the correction. Details are given in Section 6.3 of the [paper](paper/paper.md).
+
 ---
 
 ## Method overview
@@ -173,6 +175,7 @@ python code/audit.py                # Result 1, approximately 70 minutes on 12 c
 python code/why_it_fails.py && python code/add_counter.py     # Result 2
 python code/free_pressure.py        # Result 3, first test
 python code/free_pressure_fresh.py  # Result 3, second test
+python code/noise_fix.py tune && python code/noise_fix.py test 0.8 res   # correction for position error
 python code/figures.py              # all figures
 ```
 
@@ -182,7 +185,7 @@ python code/figures.py              # all figures
 
 ## Contributions invited
 
-- A method for removing head-position noise from the velocity spread
+- A method for removing head-position errors that persist across frames
 - A general head detector to replace the detection of coloured caps
 - Tilted CCTV recordings with measured positions
 - References to earlier work that uses this invariance. None was found in the literature search, which was limited; corrections are welcome through the issue tracker.

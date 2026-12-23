@@ -1,0 +1,9 @@
+self-check: clean 0.079 | 1 cm noise {'none': np.float64(0.082), 'res': np.float64(0.076), 'd3': np.float64(0.076)} | after camera map {'none': np.float64(0.082), 'res': np.float64(0.077), 'd3': np.float64(0.077)}
+{'two-way': '2007 moments, speed 0.39 m/s', 'semicircle': '150 moments, speed 0.05 m/s', 'Lyon festival': '1249 moments, speed 0.63 m/s'}
+typical error (ranking)                 0 cm indep.                                  1 cm indep.                                  2 cm indep.                                  1 cm persi.                                  2 cm persi.                 
+                          two-way     semicircle  Lyon festival        two-way     semicircle  Lyon festival        two-way     semicircle  Lyon festival        two-way     semicircle  Lyon festival        two-way     semicircle  Lyon festival
+original 0.4 s          8% (0.95)      7% (0.97)     10% (0.94)      7% (0.94)     33% (0.93)     10% (0.94)      9% (0.93)    156% (0.80)     14% (0.93)      7% (0.95)     29% (0.89)     10% (0.94)      8% (0.93)    136% (0.73)     13% (0.93)   worst at 2 cm 156%   no reading 0%
+W 0.8 res              21% (0.94)     36% (0.95)     16% (0.93)     21% (0.94)     36% (0.96)     16% (0.93)     22% (0.94)     37% (0.95)     16% (0.93)     20% (0.94)     25% (0.92)     16% (0.93)     18% (0.94)     13% (0.86)     14% (0.93)   worst at 2 cm 37%   no reading 0%
+N1 independent 2 cm FAIL ['22%', '37%', '16%']
+N2 persistent 2 cm PASS ['18%', '13%', '14%']
+N3 no noise FAIL ['21%', '36%', '16%']
