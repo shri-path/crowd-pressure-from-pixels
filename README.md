@@ -213,7 +213,7 @@ python code/figures.py              # all figures
 
 ## Acknowledgements and licences
 
-- **Code:** MIT. **Text and figures:** CC BY 4.0.
+- **Code:** MIT. **Text and figures:** CC BY 4.0, except the two Head Tracking 21 pictures in [DATASETS.md](DATASETS.md), which are CC BY-NC-SA 3.0.
 - **Crowd data:** Forschungszentrum Jülich ([queue](https://doi.org/10.34735/ped.2018.1), [interrupted crowd](https://doi.org/10.34735/ped.2021.12), [two-way flow](https://doi.org/10.34735/ped.2013.5), [semicircle](https://doi.org/10.34735/ped.2013.2)) and [Lyon Festival of Lights](https://zenodo.org/records/13830435), all CC BY 4.0. [UCSD Anomaly](http://www.svcl.ucsd.edu/projects/anomaly/dataset.htm) states no licence, and none of its images are reproduced here.
 - **Head detector:** [RPEE-Heads](https://doi.org/10.34735/ped.2024.2), Forschungszentrum Jülich, CC BY-SA 4.0. Its weights are not redistributed here.
 - **Crowd pressure** was introduced by [Helbing, Johansson and Al-Abideen (2007)](https://arxiv.org/abs/physics/0701203).

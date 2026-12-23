@@ -1,6 +1,6 @@
 # Video and data sources
 
-This page lists every video source used or examined in this work, with its title, a short summary, direct links, terms of use, and the place where it was used. **No video is redistributed in this repository.** Links were checked in December 2026. Please cite the original authors when using their recordings.
+This page lists every video source used or examined in this work, with its title, a short summary, direct links, terms of use, and the place where it was used. **No video is redistributed in this repository.** Two pictures per source show what each contains; frames are reduced and softened to protect the people shown. Links were checked in December 2026. Please cite the original authors when using their recordings.
 
 `sh code/download.sh` retrieves the files listed in [`code/downloads.txt`](code/downloads.txt). The Head Tracking 21 videos must be obtained separately.
 
@@ -20,6 +20,12 @@ This page lists every video source used or examined in this work, with its title
 
 ## 1. Crowds in front of bottlenecks ("queue")
 
+| Narrow corridor (video 110) | Wide corridor (video 030) |
+|---|---|
+| ![Narrow corridor (video 110)](dataset_pictures/1a_queue_narrow.jpg) | ![Wide corridor (video 030)](dataset_pictures/1b_queue_wide.jpg) |
+
+*Frames: Forschungszentrum Jülich, CC BY 4.0; reduced and softened.*
+
 - **Full title:** *Crowds in front of bottlenecks from the perspective of physics and social psychology*
 - **Source:** Forschungszentrum Jülich, Ruhr University Bochum and University of Wuppertal, 2018. [Dataset page](https://ped.fz-juelich.de/da/doku.php?id=crowdqueue), [doi:10.34735/ped.2018.1](https://doi.org/10.34735/ped.2018.1)
 - **Summary:** Groups of volunteers in orange caps move towards a gate through corridors of different widths, with differing instructions about motivation.
@@ -28,6 +34,12 @@ This page lists every video source used or examined in this work, with its title
 - **Scripts:** `audit.py`, `free_pressure.py`, `noise_fix.py`, `detector_run.py`, `detector_test.py`
 
 ## 2. Interrupting a moving pedestrian crowd ("interrupted crowd")
+
+| Part of the group near the entrance (video 3C070) | Crowd packed at the entrance (video 3C120) |
+|---|---|
+| ![Part of the group near the entrance (video 3C070)](dataset_pictures/2a_interrupted_sparse.jpg) | ![Crowd packed at the entrance (video 3C120)](dataset_pictures/2b_interrupted_dense.jpg) |
+
+*Frames: Forschungszentrum Jülich, CC BY 4.0; reduced and softened.*
 
 - **Full title:** *Psychological effects of interrupting a moving pedestrian crowd*
 - **Source:** Forschungszentrum Jülich, CroMa project, 2021. [Dataset page](https://ped.fz-juelich.de/da/doku.php?id=interruption_crowd), [doi:10.34735/ped.2021.12](https://doi.org/10.34735/ped.2021.12)
@@ -38,6 +50,12 @@ This page lists every video source used or examined in this work, with its title
 
 ## 3. Corridor, bidirectional flow ("two-way flow")
 
+| Looser flow (video a_03) | Dense flow (video b_08) |
+|---|---|
+| ![Looser flow (video a_03)](dataset_pictures/3a_twoway_start.jpg) | ![Dense flow (video b_08)](dataset_pictures/3b_twoway_dense.jpg) |
+
+*Frames: Forschungszentrum Jülich, CC BY 4.0; reduced and softened.*
+
 - **Full title:** *Corridor, bidirectional flow*
 - **Source:** Forschungszentrum Jülich, University of Wuppertal and University of Siegen, 2013. [Dataset page](https://ped.fz-juelich.de/da/doku.php?id=corridor6), [doi:10.34735/ped.2013.5](https://doi.org/10.34735/ped.2013.5)
 - **Summary:** Two streams of volunteers in white caps walk in opposite directions along a corridor.
@@ -46,6 +64,12 @@ This page lists every video source used or examined in this work, with its title
 - **Scripts:** `free_pressure_fresh.py`, `noise_fix.py`, `twoway_time.py`, `detector_test.py`
 
 ## 4. Entrance 1, semicircle setup ("semicircle")
+
+| Early in the recording | Midway through the recording |
+|---|---|
+| ![Early in the recording](dataset_pictures/4a_semicircle_early.jpg) | ![Midway through the recording](dataset_pictures/4b_semicircle_later.jpg) |
+
+*Frames: Forschungszentrum Jülich, CC BY 4.0; reduced and softened. They show the scene; only the measured tracks were used here.*
 
 - **Full title:** *Entrance 1, entry without guiding barriers (semicircle setup)*
 - **Source:** Forschungszentrum Jülich, 2013. [Dataset page](https://ped.fz-juelich.de/da/doku.php?id=entrance_semicircle), [doi:10.34735/ped.2013.2](https://doi.org/10.34735/ped.2013.2)
@@ -56,6 +80,12 @@ This page lists every video source used or examined in this work, with its title
 
 ## 5. Festival of Lights, Lyon
 
+| Sequence TopView_1A | Sequence TopView_2A |
+|---|---|
+| ![Sequence TopView_1A](dataset_pictures/5a_lyon.jpg) | ![Sequence TopView_2A](dataset_pictures/5b_lyon.jpg) |
+
+*The archive contains no video. The plots show measured positions (dots) and recent paths (lines), drawn from the data of Dufour and colleagues, CC BY 4.0.*
+
 - **Full title:** *Dense Crowd Dynamics and Pedestrian Trajectories: A Multiscale Field Study at the Fête des Lumières in Lyon*
 - **Source:** Dufour and colleagues, 2024. [Zenodo record and doi:10.5281/zenodo.13830435](https://zenodo.org/records/13830435), [article](https://arxiv.org/abs/2410.05288)
 - **Summary:** Measured paths of visitors at a real public festival. The archive contains tracks, not video.
@@ -65,6 +95,12 @@ This page lists every video source used or examined in this work, with its title
 
 ## 6. UCSD Anomaly Detection Dataset ("campus videos")
 
+| Ped1, seen at an angle | Ped2, seen from the side |
+|---|---|
+| ![Ped1, seen at an angle](dataset_pictures/6a_ucsd_ped1.jpg) | ![Ped2, seen from the side](dataset_pictures/6b_ucsd_ped2.jpg) |
+
+*Schematics, not video frames, because the dataset states no licence. Figures mark the approximate positions of moving people in one frame. The [dataset page](http://www.svcl.ucsd.edu/projects/anomaly/dataset.htm) shows real examples.*
+
 - **Source:** University of California San Diego. [Dataset page](http://www.svcl.ucsd.edu/projects/anomaly/dataset.htm)
 - **Summary:** Pedestrian walkways filmed by a stationary, elevated camera, with natural variation in crowding and occasional cyclists, skaters and carts.
 - **Direct link:** [UCSD_Anomaly_Dataset.tar.gz](http://www.svcl.ucsd.edu/projects/anomaly/UCSD_Anomaly_Dataset.tar.gz)
@@ -73,6 +109,12 @@ This page lists every video source used or examined in this work, with its title
 - **Scripts:** `clips.py`, `audit.py`
 
 ## 7. Head Tracking 21 (CroHD), oblique street video
+
+| Station concourse (HT21-01) | Large street crossing (HT21-03) |
+|---|---|
+| ![Station concourse (HT21-01)](dataset_pictures/7a_station.jpg) | ![Large street crossing (HT21-03)](dataset_pictures/7b_crossing.jpg) |
+
+*Frames: Head Tracking 21, Sundararaman and colleagues; reduced, cropped and softened. These two pictures are shared under CC BY-NC-SA 3.0, not under the licence of this repository.*
 
 - **Full title:** *Tracking Pedestrian Heads in Dense Crowd*
 - **Source:** Sundararaman and colleagues, 2021. [Challenge page](https://motchallenge.net/data/Head_Tracking_21/), [article](https://arxiv.org/abs/2103.13516)
