@@ -1,0 +1,8 @@
+numpy
+scipy
+opencv-python-headless
+av
+matplotlib
+torch
+torchvision
+timm

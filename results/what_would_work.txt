@@ -1,0 +1,10 @@
+measurement            interrupted         queue {'interrupted': 708, 'queue': 263}
+true count                    0.70          0.07
+gap                           0.90          0.89
+blur 0.3 m                    0.92          0.93
+blur 0.6 m                    0.92          0.85
+blur 1.2 m                    0.90          0.56
+gap, noise 5 cm               0.89          0.89
+gap, noise 10 cm              0.88          0.86
+gap, 10% missed               0.89          0.88
+gap, 30% missed               0.86          0.83

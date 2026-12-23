@@ -1,0 +1,14 @@
+self-check: metres 0.280, after affine map 0.269, expected about 0.320, Helbing 0.308
+frames {'interrupted': 323, 'queue': 242}  true pressure (1/s2), 5-95%: {'interrupted': [0.003, 0.02, 0.052], 'queue': [0.041, 0.094, 0.177]}
+measurement                                            ranking     typical error  typical ratio to truth
+                                              interr.  queue   interr.  queue       interr.  queue
+FREE PRESSURE, pixels only                      0.84    0.38       106%     139%            2.06     2.39
+density x variance, pixels                      0.83    0.37       153%     183%            2.53     2.83
+FREE PRESSURE, view tilted 50 deg               0.84    0.40       110%     141%            2.10     2.41
+density x variance, view tilted 50 deg          0.83    0.32       171%     193%            2.71     2.93
+spacing only                                   -0.22    0.10
+speed only (heads per second)                   0.77    0.29
+ceiling: free formula on true positions         0.88    0.48        78%     128%            1.78     2.28
+ceiling: density x var on true positions        0.87    0.47       117%     186%            2.17     2.86
+change caused by 50-degree tilt, free pressure: interrupted 7%, queue 8%
+change caused by 50-degree tilt, density x variance: interrupted 13%, queue 16%

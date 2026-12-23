@@ -1,0 +1,13 @@
+A. pixels vs same formula on measured positions
+   interrupted  ranking 0.92, typical error 22%, ratio 1.04 | tilted: 0.91, 25% | density x var (pixels vs metres) 0.93, 24%, tilted 28% | tracked 92% of people
+   queue        ranking 0.84, typical error 20%, ratio 1.12 | tilted: 0.81, 24% | density x var (pixels vs metres) 0.83, 21%, tilted 28% | tracked 107% of people
+B. measured positions: free formula vs Helbing
+   R=0.7 m as published: interrupted ranking 0.88 ratio 1.80 error 80%; queue ranking 0.46 ratio 2.30 error 130%
+   R=1.0 m as published: interrupted ranking 0.90 ratio 1.54 error 54%; queue ranking 0.41 ratio 2.31 error 131%
+   R=1.4 m as published: interrupted ranking 0.92 ratio 1.53 error 53%; queue ranking 0.35 ratio 2.69 error 169%
+   R=2.0 m as published: interrupted ranking 0.93 ratio 1.65 error 65%; queue ranking 0.22 ratio 3.49 error 249%
+   R=0.7 m corrected: interrupted ranking 0.92 ratio 1.39 error 39%; queue ranking 0.53 ratio 2.03 error 103%
+   R=1.0 m corrected: interrupted ranking 0.92 ratio 1.35 error 35%; queue ranking 0.46 ratio 2.17 error 117%
+   R=1.4 m corrected: interrupted ranking 0.93 ratio 1.42 error 42%; queue ranking 0.39 ratio 2.53 error 153%
+   R=2.0 m corrected: interrupted ranking 0.94 ratio 1.59 error 59%; queue ranking 0.27 ratio 3.32 error 232%
+   Helbing R=0.7 vs Helbing R=1.4 (as published): interrupted 0.97, queue 0.89

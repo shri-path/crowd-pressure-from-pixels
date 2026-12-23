@@ -1,0 +1,11 @@
+juelich_queue/trajectories_txt.zip https://ped.fz-juelich.de/experiments/2018.01.23_Wuppertal_Entrance/data/2018crowdqueue/trajectories_txt.zip
+juelich_queue/videos.zip https://ped.fz-juelich.de/experiments/2018.01.23_Wuppertal_Entrance/data/2018crowdqueue/videos.zip
+juelich_semicircle/2013entrance_semicircle_trajectories_txt.zip https://ped.fz-juelich.de/experiments/2013.06.19_Duesseldorf_Messe_BaSiGo/data/2013entrance_semicircle/2013entrance_semicircle_trajectories_txt.zip
+juelich_semicircle/2013entrance_semicircle_video.zip https://ped.fz-juelich.de/experiments/2013.06.19_Duesseldorf_Messe_BaSiGo/data/2013entrance_semicircle/2013entrance_semicircle_video.zip
+juelich_twoway/2013bidirectional_trajectories_txt.zip https://ped.fz-juelich.de/experiments/2013.06.19_Duesseldorf_Messe_BaSiGo/data/2013bidirectional/2013bidirectional_trajectories_txt.zip
+juelich_twoway/2013bidirectional_videos.zip https://ped.fz-juelich.de/experiments/2013.06.19_Duesseldorf_Messe_BaSiGo/data/2013bidirectional/2013bidirectional_videos.zip
+juelich_interrupted/Trajectories_txt.zip https://ped.fz-juelich.de/experiments/2021.10.08_Duesseldorf_MEH_CroMa/data/crowd_management/2021interruption_crowd/study_2/Trajectories_txt.zip
+juelich_interrupted/Videos.zip https://ped.fz-juelich.de/experiments/2021.10.08_Duesseldorf_MEH_CroMa/data/crowd_management/2021interruption_crowd/study_2/Videos.zip
+ucsd/UCSD_Anomaly_Dataset.tar.gz http://www.svcl.ucsd.edu/projects/anomaly/UCSD_Anomaly_Dataset.tar.gz
+umn/Crowd-Activity-All.avi https://mha.cs.umn.edu/Movies/Crowd-Activity-All.avi
+lyon/Data_Madras.zip https://zenodo.org/api/records/13830435/files/Data_Madras.zip/content

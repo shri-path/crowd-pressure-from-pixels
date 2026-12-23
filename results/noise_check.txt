@@ -1,0 +1,5 @@
+80 moments, typical speed 0.051 m/s
+noise 0 cm: typical error 8%, ratio 0.92
+noise 0.5 cm: typical error 6%, ratio 1.04
+noise 1 cm: typical error 35%, ratio 1.35
+noise 2 cm: typical error 161%, ratio 2.61

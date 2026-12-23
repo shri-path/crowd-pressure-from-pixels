@@ -1,0 +1,4 @@
+interrupted  measured people in view 85%; caps found for those in view 79%; view covers x -2.6 to 3.8, y 5.7 to 19.3 m; all people y -1.0 to 19.3 m
+queue        measured people in view 98%; caps found for those in view 90%; view covers x -2.5 to 1.9, y -1.8 to 5.5 m; all people y -1.8 to 6.8 m
+interrupted  173 stretches, usable 168, people in view 94%; old median 2.22 new 2.33; ranking old vs new 0.91; typical change 2%
+queue        155 stretches, usable 150, people in view 100%; old median 5.22 new 5.31; ranking old vs new 1.00; typical change 0%

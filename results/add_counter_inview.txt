@@ -1,0 +1,27 @@
+check: counted / people with a measured position (median) {np.str_('interrupted'): [1.22, 1.09], np.str_('queue'): [2.4, 1.25]} (full, half size)
+
+inputs                        unseen place   ranking   90% range     density error after one fix
+movement only                 interrupted      -0.16   -0.28 to -0.09           46%           41%
+movement only                 queue            -0.01   -0.18 to 0.15          209%           33%
+                              rule: fail
+count, full size              interrupted       0.69    0.59 to 0.75          107%           18%
+count, full size              queue             0.22   -0.01 to 0.42          124%           30%
+                              rule: fail
+crowding, full size           interrupted       0.51    0.38 to 0.66          175%           20%
+crowding, full size           queue             0.22   -0.03 to 0.42          191%           31%
+                              rule: fail
+both + movement, full size    interrupted       0.30    0.19 to 0.38           42%           29%
+both + movement, full size    queue             0.35    0.14 to 0.52          125%           30%
+                              rule: fail
+count, half size              interrupted       0.66    0.51 to 0.71          126%           18%
+count, half size              queue             0.14   -0.05 to 0.30          185%           32%
+                              rule: fail
+crowding, half size           interrupted       0.58    0.39 to 0.68          164%           19%
+crowding, half size           queue             0.24    0.08 to 0.37          248%           29%
+                              rule: fail
+both + movement, half size    interrupted       0.07   -0.02 to 0.11           78%           34%
+both + movement, half size    queue             0.23    0.05 to 0.37          226%           28%
+                              rule: fail
+TRUE count (reference)        interrupted       0.70    0.58 to 0.80          117%           19%
+TRUE count (reference)        queue             0.07   -0.14 to 0.26          199%           33%
+                              rule: fail

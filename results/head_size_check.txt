@@ -1,0 +1,6 @@
+as run   good match  size 15.9 / 19.3 cm | inter n=108 rank 0.87 err 35% | queue n=127 rank 0.84 err 54%
+as run   all videos  size 15.5 / 19.3 cm | inter n=199 rank 0.90 err 37% | queue n=127 rank 0.84 err 58%
+looser   good match  size 19.7 / 21.1 cm | inter n=108 rank 0.82 err 13% | queue n=128 rank 0.81 err 17%
+looser   all videos  size 19.4 / 21.1 cm | inter n=209 rank 0.85 err 12% | queue n=128 rank 0.81 err 16%
+stricter too few videos matched True
+stricter all videos  size 11.5 / 16.7 cm | inter n=166 rank 0.86 err 45% | queue n=125 rank 0.80 err 82%

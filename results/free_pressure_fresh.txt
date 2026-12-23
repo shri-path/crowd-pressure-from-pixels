@@ -1,0 +1,5 @@
+{'two-way': 15, 'semicircle': 1, 'Lyon festival': 9} track files
+two-way        1889 moments, median 87 people, density 3.3/m2 | H1 ranking 0.95 (0.93-0.96), error 7% (7%-8%) | H2 ranking 0.83 (0.79-0.86), ratio 1.09 | density x var vs its own metres: error 21%
+semicircle     150 moments, median 211 people, density 7.0/m2 | H1 ranking 0.92 (0.83-0.97), error 32% (27%-39%) | H2 ranking 0.91 (0.81-0.96), ratio 1.20 | density x var vs its own metres: error 42%
+Lyon festival  1105 moments, median 41 people, density 1.4/m2 | H1 ranking 0.93 (0.90-0.94), error 11% (10%-12%) | H2 ranking 0.72 (0.67-0.76), ratio 1.35 | density x var vs its own metres: error 20%
+H1 FAIL | H2 PASS

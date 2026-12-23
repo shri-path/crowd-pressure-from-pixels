@@ -1,0 +1,38 @@
+
+measured_inview
+inputs                      test    place          order    raw  shifted  levels
+motion map (where)          video   interrupted     0.65    15%      15%     44%
+motion map (where)          video   queue           0.29    31%      28%     34%
+motion map (where)          place   interrupted    -0.38   121%      32%     21%
+motion map (where)          place   queue           0.19    67%      36%     28%
+motion map, own normal      video   interrupted     0.46    54%      20%     37%
+motion map, own normal      video   queue           0.21    82%      31%     35%
+motion map, own normal      place   interrupted    -0.30   103%      33%     18%
+motion map, own normal      place   queue           0.15   125%      29%     32%
+motion amounts (no where)   video   interrupted     0.18    21%      21%     23%
+motion amounts (no where)   video   queue          -0.15    36%      38%     23%
+motion amounts (no where)   place   interrupted    -0.31    70%      63%     18%
+motion amounts (no where)   place   queue          -0.12    78%      38%     25%
+motion amounts, own normal  video   interrupted     0.12    41%      19%     25%
+motion amounts, own normal  video   queue          -0.05    66%      38%     23%
+motion amounts, own normal  place   interrupted    -0.39    93%      31%     17%
+motion amounts, own normal  place   queue          -0.28   124%      38%     20%
+
+ucsd
+inputs                      test    place          order    raw  shifted  levels
+motion map (where)          video   UCSDped1        0.71    26%      25%     51%
+motion map (where)          video   UCSDped2        0.64    26%      24%     42%
+motion map (where)          place   UCSDped1        0.15    52%      45%     31%
+motion map (where)          place   UCSDped2        0.38    70%      30%     38%
+motion map, own normal      video   UCSDped1        0.73    25%      25%     52%
+motion map, own normal      video   UCSDped2        0.61    39%      28%     40%
+motion map, own normal      place   UCSDped1        0.19    43%      42%     31%
+motion map, own normal      place   UCSDped2        0.51    36%      30%     37%
+motion amounts (no where)   video   UCSDped1        0.73    26%      24%     51%
+motion amounts (no where)   video   UCSDped2        0.65    25%      22%     48%
+motion amounts (no where)   place   UCSDped1        0.35    47%      39%     33%
+motion amounts (no where)   place   UCSDped2        0.65    28%      26%     46%
+motion amounts, own normal  video   UCSDped1        0.73    25%      24%     51%
+motion amounts, own normal  video   UCSDped2        0.65    32%      22%     48%
+motion amounts, own normal  place   UCSDped1        0.28    41%      39%     32%
+motion amounts, own normal  place   UCSDped2        0.66    37%      26%     48%

@@ -1,0 +1,40 @@
+video              found   offset  cap size (cm)
+inter 3C070            50%   3.5 cm   14.1  LEFT OUT (poor match)
+inter 3C080            53%   3.7 cm   15.0  LEFT OUT (poor match)
+inter 3C090            78%   2.8 cm   15.7  
+inter 3C100            71%   3.0 cm   15.9  
+inter 3C110            53%   3.4 cm   14.3  LEFT OUT (poor match)
+inter 3C120            84%   3.0 cm   16.1  
+queue 010_c_12_h0     100%   0.5 cm   20.0  
+queue 020_c_12_h+     100%   3.3 cm   18.3  
+queue 030_c_56_h0      97%   1.2 cm   18.8  
+queue 040_c_56_h-      98%   1.2 cm   19.0  
+queue 050_c_45_h0      99%   1.2 cm   19.2  
+queue 060_c_45_h-     100%   1.6 cm   19.4  
+queue 070_c_23_h0      99%   1.9 cm   19.2  
+queue 080_c_23_h-     100%   0.7 cm   19.5  
+queue 090_c_12_h0      93%   2.3 cm   19.4  
+queue 100_c_12_h-      65%   4.0 cm   18.9  LEFT OUT (poor match)
+queue 110_c_12_h0      80%   3.3 cm   18.5  
+queue 120_c_12_h-      66%   4.6 cm   17.8  LEFT OUT (poor match)
+queue 150_q_56_h0      98%   1.4 cm   19.5  
+queue 160_q_56_h-      99%   2.0 cm   19.8  
+queue 170_q_12_h0      85%   2.9 cm   18.8  
+queue 180_q_12_h-      74%   3.6 cm   18.4  
+queue 190_q_34_h0     100%   1.4 cm   19.1  
+queue 200_q_34_h-     100%   1.0 cm   19.4  
+queue 230_q_23_h0      93%   2.3 cm   19.6  
+queue 240_q_23_h-      92%   3.0 cm   19.7  
+queue 250_q_45_h0      98%   1.4 cm   19.4  
+queue 260_q_45_h-     100%   1.2 cm   19.8  
+queue 270_c_34_h0      96%   1.8 cm   19.9  
+queue 280_c_34_h-      82%   3.1 cm   19.6  
+
+RULER
+interrupted  4074 caps, typical 15.9 cm; person-to-person spread 11% (typical), frame-to-frame 4% typical, 10% worst tenth; size vs density ranking 0.49
+queue        4847 caps, typical 19.3 cm; person-to-person spread 5% (typical), frame-to-frame 2% typical, 5% worst tenth; size vs density ranking -0.40
+difference between places: 21%
+
+END TO END, colour-found caps (K from the other place)
+interrupted  108 frames, true density 1.7-3.9; ranking 0.87; density error 35% (own K 9%, always guess other place's usual 65%); true-gap ranking 0.86
+queue        127 frames, true density 3.1-7.6; ranking 0.84; density error 54% (own K 10%, always guess other place's usual 39%); true-gap ranking 0.90

@@ -1,0 +1,8 @@
+data/
+weights/
+third_party/
+results/clips/
+results/pred/
+__pycache__/
+.venv/
+*.template.md

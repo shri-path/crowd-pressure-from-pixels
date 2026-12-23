@@ -1,0 +1,14 @@
+experiment              runs  people/m2 (range)   speed m/s   sway cm   fps
+juelich_interrupted        6    2.0 -  3.1         0.04       1.4   [50.0]
+juelich_queue             14    3.3 -  7.9         0.14       3.3   [25.0]
+juelich_semicircle         1    7.1 -  7.1         0.03       1.3   [25.0]
+juelich_twoway            15    0.7 -  4.4         0.33       3.2   [25.0]
+
+typical density error on an experiment never seen
+                        walk/stand ruler  plain sway  always guess usual density     estimated/true, ruler
+juelich_interrupted                  69%         64%                         95%                      0.31
+juelich_queue                       175%        288%                         37%                      2.75
+juelich_semicircle                   63%         66%                         55%                      0.37
+juelich_twoway                       33%        269%                         38%                      1.24
+average                              85%        172%                         56%
+STOP RULE: failed (limit 30%)

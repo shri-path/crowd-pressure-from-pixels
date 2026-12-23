@@ -1,0 +1,16 @@
+
+measured_inview: share of test clips given the right level, mean over folds and 3 seeds (lowest-highest seed)
+split      network  by seed      on training  simple  most common level
+random       71.3%  68%-74%            76%   73.5%                23%
+stretch      62.2%  60%-65%            85%   62.4%                22%
+video        47.1%  39%-52%            88%   44.4%                13%
+place        23.6%  9%-37%            91%   16.5%                 1%
+
+ucsd: share of test clips given the right level, mean over folds and 3 seeds (lowest-highest seed)
+split      network  by seed      on training  simple  most common level
+random       57.9%  56%-61%            65%   58.1%                23%
+stretch      46.8%  45%-49%            65%   51.3%                21%
+video        48.1%  46%-50%            67%   51.1%                20%
+place        23.6%  13%-31%            71%   25.4%                11%
+
+4215 s
