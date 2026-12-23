@@ -8,7 +8,7 @@
 
 > **Status.** This is a research draft. It has not been peer reviewed or evaluated in a real emergency, and it must not be relied upon for public safety.
 
-**[Paper](paper/paper.md)** ([PDF](paper/paper.pdf)) | [Results](results) | [Code](code)
+**[Paper](paper/paper.md)** ([PDF](paper/paper.pdf)) | [Results](results) | [Code](code) | [Video sources](DATASETS.md)
 
 ---
 
@@ -179,7 +179,7 @@ These are recorded so that others need not repeat them. The scripts are included
 
 ## Reproduction
 
-All experiments run on a desktop CPU. The datasets, approximately 3.2 GB, are **not** included in this repository.
+All experiments run on a desktop CPU. The datasets, approximately 3.2 GB, are **not** included in this repository. [DATASETS.md](DATASETS.md) lists every video source with its title, links, terms and use.
 
 ```bash
 sh code/download.sh                 # obtain datasets from their official sources

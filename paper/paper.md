@@ -40,7 +40,7 @@ Our contributions:
 |---|---|---|---|
 | Queue, 2018 [D1] | Volunteers pressing towards a gate, 24 videos | Detector test, pixel test | CC BY 4.0 |
 | Interrupted crowd, 2021 [D2] | Volunteers stopped and restarted, 6 videos | Detector test, pixel test | CC BY 4.0 |
-| Two-way flow, 2013 [D3] | Opposing streams, 15 track files | Second test only | CC BY 4.0 |
+| Two-way flow, 2013 [D3] | Opposing streams, 15 videos with tracks | Second test (tracks); head detector test (video) | CC BY 4.0 |
 | Semicircle entrance, 2013 [D4] | Crowd squeezing into an entrance, 1 track file | Second test only | CC BY 4.0 |
 | Lyon Festival of Lights, 2022 [D5] | A real public crowd, 9 track files | Second test only | CC BY 4.0 |
 | UCSD Ped1, Ped2 [D6] | Campus walkways, 2 cameras | Detector test | Not stated |
@@ -234,4 +234,4 @@ Code, saved results and figure scripts: <https://github.com/shri-path/crowd-pres
 17. RPEE-Heads: a dataset and trained models for pedestrian head detection in crowd videos. Forschungszentrum Jülich, 2024 (CC BY-SA 4.0). <https://doi.org/10.34735/ped.2024.2>
 18. Sundararaman, De Almeida Braga, Marchand, Pettré. Tracking Pedestrian Heads in Dense Crowd. CVPR 2021. <https://arxiv.org/abs/2103.13516>
 
-**Data.** D1 <https://doi.org/10.34735/ped.2018.1> · D2 <https://doi.org/10.34735/ped.2021.12> · D3 <https://doi.org/10.34735/ped.2013.5> · D4 <https://doi.org/10.34735/ped.2013.2> · D5 <https://zenodo.org/records/13830435> · D6 <http://www.svcl.ucsd.edu/projects/anomaly/dataset.htm>
+**Data.** D1 <https://doi.org/10.34735/ped.2018.1> · D2 <https://doi.org/10.34735/ped.2021.12> · D3 <https://doi.org/10.34735/ped.2013.5> · D4 <https://doi.org/10.34735/ped.2013.2> · D5 <https://zenodo.org/records/13830435> · D6 <http://www.svcl.ucsd.edu/projects/anomaly/dataset.htm>. Direct links to every video source are given in DATASETS.md in the repository.
