@@ -1,0 +1,7 @@
+rpee 1280              26% (extra 36%) | 6% (extra 28%) | 12% (extra 9%) | 21% (extra 17%)
+rpee 1280, conf 0.1    35% (extra 42%) | 9% (extra 30%) | 18% (extra 8%) | 24% (extra 22%)
+rpee 1920              11% (extra 50%) | 4% (extra 31%) | 5% (extra 8%) | 10% (extra 26%)
+rpee 2560              19% (extra 29%) | 4% (extra 36%) | 4% (extra 17%) | 9% (extra 23%)
+distant                31% (extra 0%) | 1% (extra 0%) | 6% (extra 7%) | 16% (extra 3%)
+distant, enlarged 2x   61% (extra 0%) | 20% (extra 7%) | 28% (extra 9%) | 44% (extra 6%)
+distant, enlarged 3x   70% (extra 2%) | 41% (extra 11%) | 47% (extra 16%) | 62% (extra 15%)

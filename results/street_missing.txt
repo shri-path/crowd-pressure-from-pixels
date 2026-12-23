@@ -1,0 +1,6 @@
+heads kept 95%: 181 zones, ranking 0.99, typical error 4%, ratio 0.98
+heads kept 90%: 176 zones, ranking 0.97, typical error 8%, ratio 0.94
+heads kept 80%: 174 zones, ranking 0.95, typical error 15%, ratio 0.85
+heads kept 60%: 159 zones, ranking 0.91, typical error 35%, ratio 0.65
+heads kept 40%: 113 zones, ranking 0.91, typical error 55%, ratio 0.45
+heads kept 20%: 49 zones, ranking 0.80, typical error 74%, ratio 0.26

@@ -1,0 +1,12 @@
+
+=== picture size 1280: 40 clips, 20 zones
+  video 01: 51 heads of 12 px | found 27%, extra 40%, followed 67%, same person 100% | 3 zones: ranking nan, error 75%, ratio 0.25
+  video 02: 222 heads of 13 px | found 7%, extra 36%, followed 46%, same person 100% | 1 zones: ranking nan, error 64%, ratio 0.36
+  video 03: 260 heads of 15 px | found 18%, extra 13%, followed 35%, same person 97% | 6 zones: ranking nan, error 53%, ratio 0.47
+  video 04: 174 heads of 17 px | found 26%, extra 16%, followed 50%, same person 96% | 10 zones: ranking -0.08, error 62%, ratio 0.38
+  S1 found 21% FAIL
+  S2 same person 98% PASS
+  S3 ranking 0.52 (0.20-0.73), error 62%, videos at 0.5 or better 0 of 4 FAIL
+
+=== picture size 1920: 40 clips, 0 zones
+  heads found 11%; too few zones with a reading to compare

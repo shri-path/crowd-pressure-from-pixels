@@ -1,6 +1,6 @@
 # Crowd Pressure from Pixels
 
-**A measure of crowd pressure that requires no camera calibration, and an evaluation of stampede detection in unseen locations.**
+**A measure of crowd pressure for overhead cameras that requires no calibration, and an evaluation of stampede detection in unseen locations.**
 
 ![Tracked positions and velocities of 52 people approaching a gate, recorded by an uncalibrated camera](figures/real_frame.png)
 
@@ -44,7 +44,7 @@ A calm queue therefore gives a low reading, and the same queue under agitation g
 - **Two questions merit asking of any supplier.** Was the system tested on videos excluded from training? Was it tested at a location excluded from training? A high score without both offers little assurance for a new site.
 - **Head counts can mislead.** In one of the crowds studied, even the true number of people carried almost no information about how closely they stood.
 - **Potential use.** The measure could in time provide a reading from an existing camera without a site survey.
-- **Present limits.** All participants wore caps, were filmed from above and were not in danger. Oblique street cameras and bare heads have not yet been validated. The reading becomes unreliable in a dense and almost stationary crowd if heads are located with errors of a centimetre or more.
+- **Present limits.** All participants wore caps, were filmed from above and were not in danger. The procedure is intended for overhead cameras: in a preliminary test on oblique street video, the detector located only 21% of heads and the criteria were [not met](results/street_test.txt). Bare heads have not yet been tested. The reading becomes unreliable in a dense and almost stationary crowd if heads are located with errors of a centimetre or more.
 </details>
 
 <details>
@@ -194,10 +194,12 @@ python code/free_pressure_fresh.py  # Result 3, second test
 python code/noise_fix.py tune && python code/noise_fix.py test 0.8 res   # correction for position error
 python code/detector_run.py         # locate heads with the published detector, about 15 minutes
 python code/twoway_time.py && python code/detector_test.py    # time the two-way clips, then score
+python code/street_test.py run && python code/street_test.py score       # preliminary test on oblique video (not met)
 python code/figures.py              # all figures
 ```
 
 - **Head detector:** place `yolov11x.pt` from [RPEE-Heads](https://doi.org/10.34735/ped.2024.2) (CC BY-SA 4.0) in `weights/rpee/`.
+- **Oblique video:** place videos 01 to 04 and the labels of [Head Tracking 21](https://motchallenge.net/data/Head_Tracking_21/) (CC BY-NC-SA 3.0) in `data/ht21/`.
 - **UCSD:** extract the archive into `data/ucsd/extracted/`.
 - **UMN:** listed for completeness; not used in the reported results.
 - **Crowd counter:** clone [ZIP](https://github.com/Yiming-M/ZIP) into `third_party/ZIP` and place its small ShanghaiTech A weights at `weights/zip_n_sha_best_mae.pth`.
@@ -205,8 +207,8 @@ python code/figures.py              # all figures
 ## Contributions invited
 
 - A method for removing head-position errors that persist across frames
-- Evaluation with bare heads and with other head detectors
-- Tilted CCTV recordings with measured positions
+- Overhead recordings of people without caps, and evaluation with other head detectors
+- Head detection in oblique views, and tilted recordings with measured positions
 - References to earlier work that uses this invariance. None was found in the literature search, which was limited; corrections are welcome through the issue tracker.
 
 ## Acknowledgements and licences
