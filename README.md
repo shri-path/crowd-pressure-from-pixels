@@ -44,7 +44,7 @@ A calm queue therefore gives a low reading, and the same queue under agitation g
 - **Two questions merit asking of any supplier.** Was the system tested on videos excluded from training? Was it tested at a location excluded from training? A high score without both offers little assurance for a new site.
 - **Head counts can mislead.** In one of the crowds studied, even the true number of people carried almost no information about how closely they stood.
 - **Potential use.** The measure could in time provide a reading from an existing camera without a site survey.
-- **Present limits.** All participants wore caps, were filmed from above and were not in danger. The procedure is intended for overhead cameras: in a preliminary test on oblique street video, the detector located only 21% of heads and the criteria were [not met](results/street_test.txt). Bare heads have not yet been tested. The reading becomes unreliable in a dense and almost stationary crowd if heads are located with errors of a centimetre or more.
+- **Present limits.** The positive results concern people who wore caps, were filmed from above and were not in danger. On overhead video of people **without caps**, the detector located only 40% of heads and the criteria were [not met](results/bare_heads.txt). On oblique street video it located 21%, and the criteria were again [not met](results/street_test.txt). A detector suited to bare heads is needed before use in ordinary venues. The reading becomes unreliable in a dense and almost stationary crowd if heads are located with errors of a centimetre or more.
 </details>
 
 <details>
@@ -195,6 +195,8 @@ python code/noise_fix.py tune && python code/noise_fix.py test 0.8 res   # corre
 python code/detector_run.py         # locate heads with the published detector, about 15 minutes
 python code/twoway_time.py && python code/detector_test.py    # time the two-way clips, then score
 python code/street_test.py run && python code/street_test.py score       # preliminary test on oblique video (not met)
+python code/bare_heads.py get && python code/bare_heads.py run && python code/bare_heads.py score   # people without caps (not met)
+python code/small_heads.py          # whether small heads alone explain that result
 python code/figures.py              # all figures
 ```
 
@@ -207,7 +209,7 @@ python code/figures.py              # all figures
 ## Contributions invited
 
 - A method for removing head-position errors that persist across frames
-- Overhead recordings of people without caps, and evaluation with other head detectors
+- A detector for bare heads seen from above, and overhead recordings of dense crowds without caps
 - Head detection in oblique views, and tilted recordings with measured positions
 - References to earlier work that uses this invariance. None was found in the literature search, which was limited; corrections are welcome through the issue tracker.
 

@@ -1,0 +1,24 @@
+
+=== 1280: 30 clips, 28 with both readings; 54 people, heads 15 px wide in the original
+  recording 1 (train): found 49%, extra 8%; ranking 0.41, error 53%, ratio 0.47, 15 clips
+  recording 2 (test): found 35%, extra 17%; ranking 0.60, error 36%, ratio 0.64, 13 clips
+  B1 found 40% FAIL
+  B2 ranking 0.79 (0.63-0.87), error 49%, within recordings 0.41 and 0.60 FAIL
+
+=== 1920: 30 clips, 28 with both readings; 54 people, heads 15 px wide in the original
+  recording 1 (train): found 67%, extra 7%; ranking 0.61, error 24%, ratio 0.80, 15 clips
+  recording 2 (test): found 51%, extra 15%; ranking 0.27, error 31%, ratio 0.69, 13 clips
+  B1 found 62% (descriptive)
+  B2 ranking 0.82 (0.69-0.90), error 25%, within recordings 0.61 and 0.27 (descriptive)
+
+=== 2560: 10 clips, 9 with both readings; 52 people, heads 15 px wide in the original
+  recording 1 (train): found 51%, extra 16%; ranking -0.10, error 39%, ratio 0.61, 5 clips
+  recording 2 (test): found 39%, extra 21%; ranking 0.00, error 56%, ratio 0.64, 4 clips
+  B1 found 45% (descriptive)
+  B2 ranking 0.73 (0.26-0.95), error 39%, within recordings -0.10 and 0.00 (descriptive)
+
+=== distant2x: 10 clips, 9 with both readings; 52 people, heads 15 px wide in the original
+  recording 1 (train): found 40%, extra 6%; ranking 0.10, error 33%, ratio 0.67, 5 clips
+  recording 2 (test): found 41%, extra 8%; ranking -0.80, error 25%, ratio 0.77, 4 clips
+  B1 found 41% (descriptive)
+  B2 ranking 0.70 (0.21-0.89), error 31%, within recordings 0.10 and -0.80 (descriptive)

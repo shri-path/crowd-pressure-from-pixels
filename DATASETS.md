@@ -2,7 +2,7 @@
 
 This page lists every video source used or examined in this work, with its title, a short summary, direct links, terms of use, and the place where it was used. **No video is redistributed in this repository.** Two pictures per source show what each contains; frames are reduced and softened to protect the people shown. Links were checked in December 2026. Please cite the original authors when using their recordings.
 
-`sh code/download.sh` retrieves the files listed in [`code/downloads.txt`](code/downloads.txt). The Head Tracking 21 videos must be obtained separately.
+`sh code/download.sh` retrieves the files listed in [`code/downloads.txt`](code/downloads.txt). The Head Tracking 21 videos must be obtained separately, and the Cchead frames are retrieved by `bare_heads.py get`.
 
 ## Overview
 
@@ -15,6 +15,7 @@ This page lists every video source used or examined in this work, with its title
 | 5 | [Festival of Lights, Lyon](#5-festival-of-lights-lyon) | Measured tracks | Overhead | CC BY 4.0 | Sections 6.2 and 6.3 |
 | 6 | [UCSD Anomaly Detection Dataset](#6-ucsd-anomaly-detection-dataset-campus-videos) ("campus videos") | Video | Elevated | None stated | Section 4 |
 | 7 | [Head Tracking 21 (CroHD)](#7-head-tracking-21-crohd-oblique-street-video) | Video and head labels | Oblique | CC BY-NC-SA 3.0 | Section 7, preliminary test |
+| 8 | [Cchead, school car park](#8-cchead-school-car-park-people-without-caps) | Video frames and head labels | Overhead | CC BY-NC 4.0 | Section 7, test without caps |
 
 ---
 
@@ -132,6 +133,19 @@ This page lists every video source used or examined in this work, with its title
 - **Use here:** preliminary test on oblique views, in which the criteria were not met (Section 7). The videos at these links are 960 × 540, half the original resolution.
 - **Scripts:** `street_test.py`, `street_diagnose.py`
 
+## 8. Cchead, school car park (people without caps)
+
+| First recording (`overhead_25fps_train`) | Second recording (`overhead_25fps_test`) |
+|---|---|
+| ![First recording](dataset_pictures/8a_carpark_first.jpg) | ![Second recording](dataset_pictures/8b_carpark_second.jpg) |
+
+*Frames: Cchead; reduced and softened. These two pictures are shared under CC BY-NC 4.0, not under the licence of this repository.*
+
+- **Source:** [Dataset page](https://www.kaggle.com/datasets/sunkailai/cchead), [article](https://arxiv.org/abs/2408.05877)
+- **Summary:** People without caps walk through a school car park, filmed from almost directly above. Heads are labelled by hand with identities. There are no measurements in metres. The full collection contains ten scenes; only these two recordings were used.
+- **Use here:** 15 clips from each recording, to test the complete procedure without caps. The criteria were not met (Section 7).
+- **Scripts:** `bare_heads.py` (its `get` step retrieves only the frames and labels required)
+
 ---
 
 ## Examined but not used in the reported results
@@ -139,7 +153,6 @@ This page lists every video source used or examined in this work, with its title
 | Title | Summary | Terms | Reason |
 |---|---|---|---|
 | [UMN crowd activity](https://mha.cs.umn.edu/Movies/Crowd-Activity-All.avi) | Staged scenes in which groups suddenly run | None stated | A caption naming the abnormal scenes is printed in the picture. The security certificate of this site was not accepted by our software |
-| [Cchead](https://www.kaggle.com/datasets/sunkailai/cchead) ([article](https://arxiv.org/abs/2408.05877)) | Head tracking in ten scenes, including overhead views of a school car park without caps | CC BY-NC 4.0 | Under evaluation; no measurements in metres |
 | [DUT](https://github.com/dongfang-steven-yang/vci-dataset-dut) | Students and vehicles on a campus, filmed by drone | None stated | Whole-body tracks only |
 | [Grand Bassin traffic](https://zenodo.org/records/21321449) | Maha Shivaratri pilgrimage, Mauritius, near-vertical and roadside views | CC BY-NC-SA 4.0 | Pictures 0.5 s apart, labelled by machine |
 

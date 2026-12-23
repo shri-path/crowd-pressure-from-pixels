@@ -1,0 +1,6 @@
+bi_corr_400_b_08   heads 17 px at usual size | at 14 px still found 92%, at 10 px still found 88%
+bi_corr_400_a_03   heads 18 px at usual size | at 14 px still found 92%, at 10 px still found 89%
+3C100              heads 15 px at usual size | at 14 px still found 99%, at 10 px still found 98%
+3C120              heads 16 px at usual size | at 14 px still found 99%, at 10 px still found 99%
+110_c_12_h0        heads 33 px at usual size | at 14 px still found 91%, at 10 px still found 89%
+030_c_56_h0        heads 34 px at usual size | at 14 px still found 92%, at 10 px still found 90%
